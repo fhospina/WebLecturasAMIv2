@@ -1,0 +1,373 @@
+body {
+    /**max-width: 90%;*/
+    font-family: verdana, Arial, Helvetica, sans-serif;
+    color: #BDBDBD;
+    background-color: #FFFFFF;
+    font-size: 9px;
+    font-family: verdana, Arial, Helvetica, sans-serif;
+}
+.ui-widget {
+    font-size: 12px !important;
+}
+.ui-layout-north {
+    z-index: 20 !important;
+    overflow: visible !important;;
+}
+.ui-layout-north .ui-layout-unit-content {
+    overflow: visible !important;
+}
+.ui-widget-header {
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.ui-panel-titlebar ui-widget-header ui-helper-clearfix ui-corner-all{
+    height: 10px;
+}
+
+body .ui-menubar  {
+    padding: 0px 5px;
+    height: 40px;
+    background-color: #F1C40F;
+    color: #FFFFFF;
+    background-image: -webkit-gradient(linear, left top, right top, from(#F1C40F), to(#F1C40F));
+    background-image: -webkit-linear-gradient(left, #F1C40F, #F1C40F);
+    background-image: -moz-linear-gradient(left, #F1C40F, #F1C40F);
+    background-image: -ms-linear-gradient(left, #F1C40F, #F1C40F);
+    background-image: -o-linear-gradient(left, #F1C40F, #F1C40F);
+    background-image: linear-gradient(left, #F1C40F, #F1C40F);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='#F1C40F', endColorStr='#B40404', gradientType='1'); 
+}
+
+body .ui-menu .ui-menu-list .ui-menuitem .ui-menuitem-link {
+    padding: 6px 10px;
+    width: 100%;
+    box-sizing: border-box;
+    -moz-border-radius: 5px;
+    -webkit-border-radius: 5px;
+    border-radius: 5px;
+    color: #FFFFFF; 
+    background-color: #F2F2F2;
+}
+
+body .ui-menu .ui-menu-list .ui-menuitem .ui-menuitem-link ui-menuitem-link.ui-state-hover {
+    padding: 6px 10px;
+    width: 100%;
+    box-sizing: border-box;
+    -moz-border-radius: 5px;
+    -webkit-border-radius: 5px;
+    border-radius: 5px;
+    color: #000000; 
+    background-color: #F1C40F;
+}
+
+body .ui-menu .ui-menu-list .ui-menuitem .ui-menuitem-link ui-menuitem-link.ui-state-active {
+    color: #FFFFFF; 
+    background-color: #F1C40F;
+}
+
+body .ui-menu .ui-menu-list .ui-menuitem .ui-menuitem-link .ui-menuitem-icon {
+    margin-right: 6px;
+    vertical-align: middle;
+    float: none; 
+}
+
+
+body .ui-accordion .ui-accordion-content{
+    background-color: transparent !important;
+    padding: 0px 0px !important;
+}
+body .ui-accordion .ui-accordion-header {
+    background-image: -webkit-gradient(linear, left top, right top, from(#F1C40F), to(#F1C40F));
+    background-image: -webkit-linear-gradient(left, #F1C40F, #F1C40F);
+    background-image: -moz-linear-gradient(left, #F1C40F, #F1C40F);
+    background-image: -ms-linear-gradient(left, #F1C40F, #F1C40F);
+    background-image: -o-linear-gradient(left, #F1C40F, #F1C40F);
+    background-image: linear-gradient(left, #F1C40F, #F1C40F);
+    height: 25px;
+    font-style: normal !important;
+    padding: 5px 5px !important;
+    padding-left: 30px !important;
+    color: #FFFFFF !important; 
+    text-shadow: 2px 2px #000000;
+    font-size: 11px !important;
+    border: 1px solid #dddddd !important;
+    margin-bottom: 0px !important;
+    margin-top: 0px !important;
+    text-transform: uppercase !important;
+} 
+
+body .ui-accordion .ui-accordion-header.ui-state-active  {
+    background: yellow !important;
+    height: 25px;
+    text-shadow: 2px 2px yellow;
+    font-style: normal !important;
+    padding: 5px 5px !important;
+    padding-left: 30px !important;
+    color: #000000 !important; 
+    text-shadow: 2px 2px #FFFFFF;
+    border: 1px solid #dddddd !important;
+    margin-bottom: 0px !important;
+    margin-top: 0px !important;
+    text-transform: uppercase !important;
+} 
+
+body .ui-accordion .ui-accordion-header.ui-state-hover {
+    background: yellow !important;
+    height: 25px;
+    text-shadow: 2px 2px yellow;
+    font-style: normal !important;
+    padding: 5px 5px !important;
+    padding-left: 30px !important;
+    color: #000000 !important; 
+    text-shadow: 2px 2px #FFFFFF;
+    border: 1px solid #dddddd !important;
+    margin-bottom: 0px !important;
+    margin-top: 0px !important;
+    text-transform: uppercase !important;
+} 
+
+body .ui-accordion .ui-accordion-header .ui-icon.ui-icon-triangle-1-e {
+    margin-top: -10px;
+    color: #FFFFFF !important; 
+    text-shadow: 2px 2px #000000 !important;
+}
+
+.botonMenu{
+    background: #F2F2F2 !important;
+    width: 99%;
+    text-align: left !important;
+    border: 0px !important;
+    text-transform: uppercase !important;
+    font-size: 10px !important;
+    /**padding-left: 25px !important;*/
+    color: #000000 !important; 
+    background-position: 10px 10px;
+    padding: 0px 0px 0px 6px !important; 
+}
+
+.botonMenu:hover{
+    background: #BDBDBD !important;
+    color: #000000;
+    padding: 0px 0px 0px 6px !important; 
+}
+
+.botonMenu::active{
+    background: #BDBDBD !important;
+    color: #000000;
+    padding: 0px 0px 0px 6px !important; 
+}
+
+.botonMenu .ui-button.ui-button-text-icon-left .ui-button-text {
+    padding: 6px 6px 6px 28px;
+}
+
+body .ui-tabs .ui-tabs-nav li{
+    background: red !important;
+    height: 35px;
+    padding: 0px !important;
+}
+
+.datatable{
+    background-color: #eedae3;
+
+}
+body .ui-panelgrid .ui-panelgrid-cell btnVerde{
+    background-color: transparent;
+}
+
+pnl{
+    padding: 0px;
+}
+
+body .ui-button.btnAmarillo{
+    background-color: yellow;
+}
+
+body .ui-button .btnV{
+    background-color: yellowgreen;
+}
+
+body .btnV
+{
+    background-color: yellowgreen;
+}
+
+body .btnR
+{
+    background-color: yellowgreen;
+}
+
+.btnV{
+    background: yellowgreen;
+    color: #000000;
+}
+
+
+body .ui-button table td {
+    color: #ffffff;
+    background-color: #337ab7;
+    border: 1px solid transparent;
+    font-size: 24px;
+    -moz-transition: background-color 0.3s;
+    -o-transition: background-color 0.3s;
+    -webkit-transition: background-color 0.3s;
+    transition: background-color 0.3s; 
+}
+
+
+.clockdate-wrapper {
+    background-color: #F1C40F;
+    padding:5px;
+    max-width:350px;
+    width:100%;
+    text-align:center;
+    border-radius:5px;
+    margin:0 auto;
+    margin-top:1%;
+}
+#clock{
+    background-color: #F1C40F;
+    font-family:times,arial,sans-serif;
+    font-size:60px;
+    text-shadow:3px 3px 3px #000000;
+    color:#ffffff;
+}
+#clock span {
+    color:#ffffff;
+    text-shadow:3px 3px 3px #000000;
+    font-size:20px;
+    position:relative;
+    top:-10px;
+    left:-10px;
+}
+#date {
+    word-spacing: 2px;
+    font-size:20px;
+    font-family:times,arial,sans-serif;
+    text-shadow:3px 3px 3px #000000;
+    color:#ffffff;
+}
+
+.loteV{
+    background-color: yellowgreen;
+    color: #ffffff;
+    text-align: center;
+    font-size: 9px;
+    padding: 1px;
+    -moz-border-radius: 20%;
+    -webkit-border-radius: 20%;
+    border-radius: 20%; 
+}
+
+.loteR{
+    background-color: red;
+    color: #ffffff;
+    text-align: center;
+    font-size: 10px;
+    -moz-border-radius: 40%;
+    -webkit-border-radius: 40%;
+    border-radius: 40%; 
+}
+
+.loteA{
+    background-color: green;
+    color: #FFFFFF;
+    text-align: center;
+    font-size: 9px;
+    -moz-border-radius: 20%;
+    -webkit-border-radius: 20%;
+    border-radius: 20%; 
+}
+
+.btnV{
+    background: yellowgreen;
+    color: #000000;
+}
+
+.ui-widget-content ui-datatable-odd ui-datatable-selectable ui-state-highlight{
+    background: transparent;
+}
+
+body .ui-grid-row{
+    background: transparent;
+}
+
+
+body .navbar {
+    height: 20px;  
+    min-height: 20px;
+    font-size: 7px;
+}
+
+/* bottom */
+.ui-dock-bottom {
+    width: 100%;
+    bottom: 0px;
+    position: absolute;
+    left: 0px;
+}
+
+.ui-dock-container-bottom {
+    background-color: lightgray;
+    position: fixed;
+    height: 50px;
+    padding-left: 5px;
+}
+
+.ui-dock-container-bottom ui-widget-header{
+    background-color: lightgray;
+}
+
+.ui-dock-bottom .ui-menuitem-link {
+    background-color: lightgray;
+    text-shadow: 1px 1px #000000;
+    color: red;
+    display: block; 
+    width: 40px;  
+    bottom: 0px; 
+    position: absolute;
+    text-align: center;
+    text-decoration: none;
+}
+
+.ui-dock-bottom span {
+    display: none;
+    padding-left: 20px;
+}
+
+.ui-dock-bottom img {
+    border: none; 
+    margin: 5px 10px 0px; 
+    width: 100%; 
+}
+
+.ui-clock {
+        width: 200px;
+    }
+    
+.ui-widget-header {
+    border: 1px solid #e3a1a1;
+    color: #000000;
+    font-weight: bold;
+}
+
+.ui-menu .ui-menuitem .ui-state-hover{
+color : yellow !important;
+background: #F1C40F !important;
+-webkit-box-shadow: 0px 0px 2px #85b2cb;
+box-shadow: 0px 0px 2px #85b2cb;
+}
+
+.ui-widget-content ui-datatable-odd ui-datatable-selectable ui-state-highlight{
+    background: yellow;
+}
+
+.ui-datatable-odd {
+   background-color:#C9D1F7;
+}
+
+.ui-datatable-even {
+   background-color:#DDE3FD;
+}
+

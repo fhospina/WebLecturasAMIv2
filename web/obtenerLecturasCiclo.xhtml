@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition template="/template.xhtml">
+
+
+        <ui:define name="title">
+            <h:outputText value="AMI"></h:outputText>
+        </ui:define>
+
+        <ui:define name="body">
+            <p:ajaxStatus onstart="PF('statusDialog').show()" onsuccess="PF('statusDialog').hide()" />
+
+            <p:dialog id="statusDialog" widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false"  header="Procesando Ciclo....">
+                <p:graphicImage value="/images/ajaxloading.gif" />
+            </p:dialog>
+
+            <h:form id="Form" enctype="multipart/form-data" style="text-align: center;">
+                <center>
+                    <br/>
+                    <br/>
+                    <p:panel header="Cargar Lecturas AMI CICLO">
+                        <center>
+                            <p:panelGrid columns="7">
+                                <p:outputLabel value="Año" for="anno" />
+                                <p:selectOneMenu id="anno" value="#{movimientoMpioController.anno}" >
+                                    <f:selectItem itemLabel="Seleccione"/>
+                                    <f:selectItem itemLabel="2022" itemValue="2022"/>
+                                    <f:selectItem itemLabel="2023" itemValue="2023"/>
+                                    <f:selectItem itemLabel="2024" itemValue="2024"/>
+                                </p:selectOneMenu>
+                                <p:outputLabel value="Mes" for="mes" />
+                                <p:selectOneMenu id="mes" value="#{movimientoMpioController.mes}" >
+                                    <f:selectItem itemLabel="Seleccione"/>
+                                    <f:selectItem itemLabel="Enero" itemValue="1"/>
+                                    <f:selectItem itemLabel="Febrero" itemValue="2"/>
+                                    <f:selectItem itemLabel="Marzo" itemValue="3"/>
+                                    <f:selectItem itemLabel="Abril" itemValue="4"/>
+                                    <f:selectItem itemLabel="Mayo" itemValue="5"/>
+                                    <f:selectItem itemLabel="Junio" itemValue="6"/>
+                                    <f:selectItem itemLabel="Julio" itemValue="7"/>
+                                    <f:selectItem itemLabel="Agosto" itemValue="8"/>
+                                    <f:selectItem itemLabel="Septiembre" itemValue="9"/>
+                                    <f:selectItem itemLabel="Octubre" itemValue="10"/>
+                                    <f:selectItem itemLabel="Noviembre" itemValue="11"/>
+                                    <f:selectItem itemLabel="Diciembre" itemValue="12"/>
+                                </p:selectOneMenu>
+                                <p:outputLabel value="Ciclo" for="ciclo" />
+                                <p:inputText id="ciclo" value="#{movimientoMpioController.ciclo}" />
+                                <p:commandButton id="btnBuscar" value="Buscar Ciclo" actionListener="#{movimientoMpioController.buscarLecturasCiclo}" update="resumen resumen2 resumenR2 resumenR1 cantidad btnExp"/>
+                            </p:panelGrid>
+                        </center>
+                    </p:panel>
+                    <p:panel id="resumen2" header="Resumen Lecturas Pendientes">
+                        <p:panelGrid columns="9">
+                            <p:outputLabel value="Año" style="font-weight: bold;"/>
+                            <p:outputLabel value="#{movimientoMpioController.anno}"/>
+                            <p:outputLabel value="Mes" style="font-weight: bold;"/>
+                            <p:outputLabel value="#{movimientoMpioController.mes}"/>
+                            <p:outputLabel value="Ciclo" style="font-weight: bold;"/>
+                            <p:outputLabel value="#{movimientoMpioController.ciclo}"/>
+                            <p:outputLabel value="Cantidad Pendiente" style="font-weight: bold;"/>
+                            <p:badge id="cantidad" size="xlarge" severity="success" value="#{movimientoMpioController.cantidadPendiente}"/>
+                            <p:commandButton id="btnProcesar" rendered="#{movimientoMpioController.cantidadPendiente>0}" value="Procesar" actionListener="#{movimientoMpioController.cargarLecturasCiclo}" update="resumen resumenR2 resumenR1 datalist btnExp"/>
+                        </p:panelGrid>
+                    </p:panel>
+                    <p:panel id="resumen"  header="Resultados">
+                        <p:panel  header="Resumen carga Lecturas Ciclo">
+                            <p:panelGrid id="resumenR1" rendered="#{movimientoMpioController.terminoCiclo}"  columns="4">
+                                <p:outputLabel value="Procesados" style="font-weight: bold;"/>
+                                <p:badge styleClass="p-mr-2" size="large" severity="info" value="#{movimientoMpioController.procesado}"/>
+                                <p:outputLabel value="No Procesados" style="font-weight: bold;"/>
+                                <p:badge styleClass="p-mr-2" size="large" severity="info" value="#{movimientoMpioController.yaProcesado}"/>
+                            </p:panelGrid>
+                            <p:panelGrid id="resumenR2" rendered="#{movimientoMpioController.terminoCiclo}" columns="8">
+                                <p:outputLabel value="Lectura exitosa" style="font-weight: bold;"/>
+                                <p:badge styleClass="p-mr-2" size="large" severity="success" value="#{movimientoMpioController.exitosa}"/>
+                                <p:outputLabel value="No existe en HS" style="font-weight: bold;"/>
+                                <p:badge styleClass="p-mr-2" size="large" severity="danger" value="#{movimientoMpioController.noExiste}"/>
+                                <p:outputLabel value="No existe lectura" style="font-weight: bold;"/>
+                                <p:badge styleClass="p-mr-2" severity="danger" size="large" value="#{movimientoMpioController.noLectura}"/>
+                                <p:outputLabel value="No hay orden de integracion" style="font-weight: bold;"/>
+                                <p:badge styleClass="p-mr-2" size="large" severity="warning" value="#{movimientoMpioController.noIntegracion}"/>
+                            </p:panelGrid>
+                        </p:panel>
+                        <p:panel header="Resultados">
+                            <div class="p-d-flex p-jc-between">
+                                <div>
+                                    <p:commandButton id="btnExp" rendered="#{movimientoMpioController.terminoCiclo}" value="Exportar XLSX" styleClass="p-mr-2 p-mb-2">
+                                        <p:dataExporter type="xlsxstream" target="datalist" fileName="resultadosCiclo.xlsx"/>
+                                    </p:commandButton>
+                                </div>
+                            </div>
+                            <p:dataTable id="datalist" rendered="#{movimientoMpioController.terminoCiclo}" widgetVar="datalist" value="#{movimientoMpioController.resultados}" var="item"
+                                         selectionMode="single" 
+                                         paginator="true"
+                                         rowKey="#{item.externalId}"
+                                         rows="50"
+                                         rowsPerPageTemplate="50,100,150,200,250"
+                                         >
+
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Orden"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.externalId}"/>
+                                </p:column>
+                                <p:column filterBy="#{item.contrato}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Contrato"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.contrato}"/>
+                                </p:column>
+                                <p:column filterBy="#{item.producto}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Producto"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.producto}"/>
+                                </p:column>
+                                <p:column filterBy="#{item.clase}">
+                                    <f:facet name="header">
+                                        <h:outputText value="Clase"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.clase}"/>
+                                </p:column>
+                                <p:column filterBy="#{item.estado}">
+                                    <f:facet name="filter">
+                                        <p:selectOneMenu onchange="PF('datalist').filter()" styleClass="custom-filter">
+                                            <f:selectItem itemLabel="Todos" itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItem itemLabel="Lectura Exitosa" itemValue="0"/>
+                                            <f:selectItem itemLabel="No existe en HS" itemValue="1"/>
+                                            <f:selectItem itemLabel="No existe lectura" itemValue="2"/>
+                                        </p:selectOneMenu>
+                                    </f:facet>
+                                    <f:facet name="header">
+                                        <h:outputText value="Estado"/>
+                                    </f:facet>
+                                    <p:badge styleClass="p-mr-2" severity="#{item.estado==0?'success':'danger'}"  value="#{item.estado==0?'E':'F'}"/>
+                                </p:column>
+                                <p:column filterBy="#{item.estadoUpdate}">
+                                    <f:facet name="filter">
+                                        <p:selectOneMenu onchange="PF('datalist').filter()" styleClass="custom-filter">
+                                            <f:selectItem itemLabel="Todos" itemValue="#{null}" noSelectionOption="true" />
+                                            <f:selectItem itemLabel="Procesados" itemValue="0"/>
+                                            <f:selectItem itemLabel="No Procesados" itemValue="1"/>
+                                        </p:selectOneMenu>
+                                    </f:facet>
+                                    <f:facet name="header">
+                                        <h:outputText value="Estado Actualizacion"/>
+                                    </f:facet>
+                                    <p:badge styleClass="p-mr-2" severity="#{item.estadoUpdate==0?'success':'info'}"  value="#{item.estadoUpdate==0?'S':'N'}"/>
+                                </p:column>
+                                <p:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Descripcion"/>
+                                    </f:facet>
+                                    <h:outputText value="#{item.mensajeUpdate}"/>
+                                </p:column>
+                            </p:dataTable>
+                        </p:panel>
+                    </p:panel>
+                    <br/>
+                    <br/>
+                </center>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>
